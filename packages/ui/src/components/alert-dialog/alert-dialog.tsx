@@ -11,7 +11,17 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
-/** Owns the open state of the alert dialog. */
+/**
+ * A Dialog that asks a question the user must answer before going on — "Delete this
+ * project?" — rather than one that offers content. Reserve it for decisions that are
+ * destructive or hard to undo: it interrupts, so every use spends some of the user's
+ * patience. For anything the user may simply read or dismiss, use Dialog.
+ *
+ * Compose it: `AlertDialog.Root` holds an `AlertDialog.Trigger` and an
+ * `AlertDialog.Portal` containing `AlertDialog.Backdrop` and `AlertDialog.Popup`, with a
+ * `AlertDialog.Title`, `AlertDialog.Description` and `AlertDialog.Footer` of
+ * `AlertDialog.Close` buttons. Name the action in the button ("Delete project"), not "OK".
+ */
 function Root(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root {...props} />;
 }

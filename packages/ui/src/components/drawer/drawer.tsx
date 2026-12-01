@@ -23,6 +23,17 @@ type DrawerRootProps = React.ComponentProps<typeof DrawerPrimitive.Root> & {
   side?: DrawerSide;
 };
 
+/**
+ * A panel that slides in from a screen edge and holds its own content — a filter set, a
+ * cart, a form too long for a Popover. Unlike Dialog it is anchored to an edge and, on
+ * touch, can be dragged away; use Dialog for a short decision in the middle of the screen.
+ * `side` picks the edge and also the swipe direction that dismisses it.
+ *
+ * Compose it: `Drawer.Root` holds a `Drawer.Trigger` and a `Drawer.Portal` containing
+ * `Drawer.Backdrop` and a `Drawer.Viewport` > `Drawer.Popup` > `Drawer.Content`, with a
+ * `Drawer.Title`, `Drawer.Description` and `Drawer.Close`. Always give it a title: it is
+ * the drawer's accessible name.
+ */
 function Root({ side, swipeDirection, ...props }: DrawerRootProps) {
   const resolved: DrawerSide = side ?? swipeDirection ?? "down";
   return (

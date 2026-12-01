@@ -9,6 +9,18 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
+/**
+ * A brief message that appears, stays a few seconds and leaves by itself — "Saved",
+ * "Copied". Because it leaves on a timer it must never be the only place something is
+ * said: a reader who looks away misses it, so anything they must act on belongs in an
+ * Alert that stays put. Toasts are created imperatively from anywhere under the provider,
+ * not rendered in place.
+ *
+ * Compose it: wrap the app in `Toast.Provider`, call `Toast.useToastManager().add({ title,
+ * description })` to raise one, and render the manager's `toasts` inside a `Toast.Portal` >
+ * `Toast.Viewport`, each as a `Toast.Root` with `Toast.Content`, `Toast.Title`,
+ * `Toast.Description`, an optional `Toast.Action`, and a `Toast.Close`.
+ */
 function Provider(props: React.ComponentProps<typeof ToastPrimitive.Provider>) {
   return <ToastPrimitive.Provider {...props} />;
 }
