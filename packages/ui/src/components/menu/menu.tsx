@@ -10,6 +10,17 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
+/**
+ * A list of actions opened from a button — "Edit", "Duplicate", "Delete" — for when there
+ * are too many to show as buttons. It runs commands; it does not choose a value. Use Select
+ * to pick one value from a list, Popover when the panel holds anything other than actions,
+ * and ContextMenu for the right-click version of the same list.
+ *
+ * Compose it: `Menu.Root` holds a `Menu.Trigger` and a `Menu.Portal` containing
+ * `Menu.Positioner` > `Menu.Popup` of `Menu.Item`s. Beyond plain items there are
+ * `Menu.CheckboxItem`, `Menu.RadioGroup` + `Menu.RadioItem`, `Menu.Group` + `Menu.GroupLabel`,
+ * `Menu.Separator`, and `Menu.SubmenuRoot` for nesting.
+ */
 function Root(props: React.ComponentProps<typeof MenuPrimitive.Root>) {
   return <MenuPrimitive.Root {...props} />;
 }
