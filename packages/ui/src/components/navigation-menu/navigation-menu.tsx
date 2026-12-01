@@ -9,6 +9,17 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
+/**
+ * Site navigation where some entries open a panel of further links. It navigates — its
+ * items are links, not commands — so use Menu for actions, and a plain list of links when
+ * nothing needs a flyout. The panel is shared — one viewport shows whichever item is open.
+ *
+ * Compose it: `NavigationMenu.Root` holds a `NavigationMenu.List` of `NavigationMenu.Item`s.
+ * An item is either a `NavigationMenu.Link` or a `NavigationMenu.Trigger` with its
+ * `NavigationMenu.Content`. The root also holds a `NavigationMenu.Portal` >
+ * `NavigationMenu.Positioner` > `NavigationMenu.Popup` > `NavigationMenu.Viewport`, where
+ * the open content is shown.
+ */
 function Root(props: React.ComponentProps<typeof NavigationMenuPrimitive.Root>) {
   return <NavigationMenuPrimitive.Root data-ui="navigation-menu-root" {...props} />;
 }

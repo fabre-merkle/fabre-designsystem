@@ -10,6 +10,16 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
+/**
+ * The same list of actions as Menu, opened by right-click (or long-press) on an area
+ * instead of from a button. Because nothing on screen advertises it, it can only ever be a
+ * SHORTCUT: every action in it must also be reachable another way, or keyboard and touch
+ * users never find it.
+ *
+ * Compose it: `ContextMenu.Root` holds a `ContextMenu.Trigger` — the area that listens —
+ * and a `ContextMenu.Portal` containing `ContextMenu.Positioner` > `ContextMenu.Popup`,
+ * built from the same item parts as Menu.
+ */
 function Root(props: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root {...props} />;
 }

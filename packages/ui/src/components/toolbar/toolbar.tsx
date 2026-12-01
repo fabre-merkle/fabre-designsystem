@@ -4,6 +4,15 @@ import "./toolbar.css";
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import type * as React from "react";
 
+/**
+ * A row of controls that act on one thing — formatting buttons above an editor. Its whole
+ * point is the keyboard: the toolbar is ONE tab stop, and arrow keys move between the
+ * controls inside it, so a long row costs a keyboard user one Tab rather than twelve. That
+ * makes it wrong for a form (use separate fields) or for unrelated actions (use buttons).
+ *
+ * Compose it: `Toolbar.Root` holds `Toolbar.Group`s of `Toolbar.Button`, `Toolbar.Link` and
+ * `Toolbar.Input`, divided by `Toolbar.Separator`. Name the root and every icon-only button.
+ */
 function Root(props: React.ComponentProps<typeof ToolbarPrimitive.Root>) {
   return <ToolbarPrimitive.Root {...props} data-ui="toolbar-root" />;
 }
