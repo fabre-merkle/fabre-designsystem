@@ -112,6 +112,35 @@ export const DismissedByEscape: Story = {
 };
 
 /**
+ * Clicking outside dismisses a Dialog. That is the contrast with AlertDialog, which ignores
+ * the same click: a Dialog may be walked away from, an AlertDialog must be answered.
+ */
+export const DismissedByAnOutsideClick: Story = {
+  render: (args) => (
+    <Dialog.Root {...args}>
+      <Dialog.Trigger render={<Button>Open</Button>} />
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>Release notes</Dialog.Title>
+            <Dialog.Description>What changed in version 2.4.</Dialog.Description>
+          </Dialog.Header>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Open" }));
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
+
+    await userEvent.click(document.body);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  },
+};
+
+/**
  * Open from the start, for a dialog that is the point of the view it lands on — a shared
  * link that opens straight into a decision.
  */

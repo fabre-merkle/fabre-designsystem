@@ -9,6 +9,15 @@ import {
   useElevation,
 } from "../elevated/surface-level";
 
+/**
+ * A small card that previews where a link goes when the pointer rests on it — a profile
+ * summary, a page excerpt. It opens on hover and keyboard focus, never on touch, so it can
+ * only SUPPLEMENT a link that already works on its own; nothing the reader needs may live
+ * only in the card. Use Popover for content opened by a click, and Tooltip for a few words.
+ *
+ * Compose it: `PreviewCard.Root` holds a `PreviewCard.Trigger` — the link itself — and a
+ * `PreviewCard.Portal` containing `PreviewCard.Positioner` > `PreviewCard.Popup`.
+ */
 function Root(props: React.ComponentProps<typeof PreviewCardPrimitive.Root>) {
   return <PreviewCardPrimitive.Root {...props} />;
 }
